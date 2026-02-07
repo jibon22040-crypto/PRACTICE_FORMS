@@ -1,0 +1,62 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>A Fancy Table</h1>
+
+<button><a href="{% url 'Add_Info' %}">Add_Info</a></button>
+
+<table>
+  <tr>
+    <th>Full_name</th>
+    <th>Email</th>
+    <th>Address</th>
+    <th>Actions</th>
+  </tr>
+  {% for info in info_data %}
+    <tr>
+      <td>{{info.Full_name}}</td>
+      <td>{{info.Email}}</td>
+      <td>{{info.Address}}</td>
+      <td>
+        <a href="{% url 'Edit_Info' info.id %}">edit</a>
+        <a href="{% url 'Delete_Info' info.id %}">delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+
+
+{% endblock body %}

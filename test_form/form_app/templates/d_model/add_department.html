@@ -1,0 +1,14 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+<div class="card">
+    <h1>Add Department</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{dept_form.as_p}}
+        
+        <button type="submit" class="btn">submit</button>
+    </form>
+</div>
+
+{% endblock body %}

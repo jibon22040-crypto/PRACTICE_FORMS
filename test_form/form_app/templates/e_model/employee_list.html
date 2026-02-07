@@ -1,0 +1,75 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>A Fancy Table</h1>
+
+<button><a href="{% url 'Employee_Add' %}">Employee_Add</a></button>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>name</th>
+    <th>designation</th>
+    <th>department</th>
+    <th>image</th>
+    <th>status</th>
+    <th>Joining_date</th>
+    <th>Actions</th>
+  </tr>
+  {% for info in employee_data %}
+    <tr>
+      <td>{{forloop.counter}}</td>
+      <td>{{info.name}}</td>
+      <td>{{info.designation}}</td>
+      <td>{{info.department.name}}</td>
+      <td>
+        {% if info.image %}
+            <img src="{{ info.image.url }}" height="50" width="50" alt="">
+        {% endif %}
+      </td>
+
+      <td>{{info.status}}</td>
+      <td>{{info.Joining_date}}</td>
+      <td>
+        <a href="{% url 'Employee_Edit' info.id %}">edit</a>
+        <a href="{% url 'Delete_Employee' info.id %}">delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+
+
+{% endblock body %}

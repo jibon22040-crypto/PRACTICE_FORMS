@@ -1,0 +1,71 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>A Fancy Table</h1>
+
+<button><a href="{% url 'Add_Salary' %}">Add_Salary</a></button>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>employee</th>
+    <th>basic_salary</th>
+    <th>month</th>
+    <th>status</th>
+    <th>bonus</th>
+    <th>total_salary</th>
+    <th>Actions</th>
+  </tr>
+  {% for info in salary_list %}
+    <tr>
+      <td>{{forloop.counter}}</td>
+      <td>{{info.employee.name}}</td>
+      <td>{{info.basic_salary}}</td>
+      <td>{{info.month}}</td>
+      <td>{{info.status}}</td>
+      <td>{{info.bonus}}</td>
+      <td>{{info.total_salary}}</td>
+
+      <td>
+        <a href="{% url 'Edit_Salary' info.id %}">edit</a>
+        <a href="{% url 'Delete_Salary' info.id %}">delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+
+
+{% endblock body %}
